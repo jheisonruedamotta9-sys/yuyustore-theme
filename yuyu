@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{{ shop.name }}</title>
+{{ content_for_header }}
+{{ 'styles.css' | asset_url | stylesheet_tag }}
+
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+</head>
+
+<body>
+
+{% section 'header' %}
+{{ content_for_layout }}
+
+<a href="https://wa.me/573108821183" class="whatsapp-float">💬</a>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init({duration:800,once:true});</script>
+
+</body>
+</html>
+<header class="header">
+<h1>YuYuStore</h1>
+<p>Envíos a toda Colombia 🇨🇴</p>
+</header>
+<section class="product">
+
+<h1 data-aos="fade-up">🎒 Mochila Expandible</h1>
+<p data-aos="fade-up">Lleva todo sin pagar equipaje extra ✈️</p>
+
+<video autoplay muted loop playsinline class="video">
+<source src="{{ 'mochila.mp4' | asset_url }}" type="video/mp4">
+</video>
+
+<p class="price">{{ product.price | money }}</p>
+
+<form method="post" action="/cart/add">
+<input type="hidden" name="id" value="{{ product.variants.first.id }}">
+<button class="buy">COMPRAR AHORA</button>
+</form>
+
+<div id="countdown">
+Oferta termina en <span id="timer"></span>
+</div>
+
+</section>
+{% section 'product-main' %}
+body{font-family:system-ui;margin:0;}
+.header{background:black;color:white;text-align:center;padding:15px;}
+.product{padding:20px;}
+.video{width:100%;border-radius:10px;}
+.buy{width:100%;padding:15px;background:black;color:white;}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;padding:15px;border-radius:50%;}
